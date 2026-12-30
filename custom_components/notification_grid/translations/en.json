@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notification Grid",
+        "description": "Adds the page Notifications to the sidebar. There you choose which phone gets which notifications."
+      }
+    }
+  },
+  "issues": {
+    "phone_missing": {
+      "title": "A phone no longer gets notifications",
+      "description": "Home Assistant can't reach the phone chosen for: {columns}.\n\nOpen [Notifications](/notification-grid) and choose the new phone, or remove the column. If the phone is still in use, open the Home Assistant app on it once."
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Send to a category",
+      "description": "Pushes a notification to every phone that has this category ticked on the Notifications page.",
+      "fields": {
+        "category": {
+          "name": "Category",
+          "description": "A new name adds a row to the Notifications page."
+        },
+        "title": {
+          "name": "Title",
+          "description": "The bold first line."
+        },
+        "message": {
+          "name": "Message",
+          "description": "The text of the notification."
+        },
+        "data": {
+          "name": "Data",
+          "description": "Extras such as buttons, pictures and sounds, the same as for the phone's own notify action."
+        }
+      }
+    }
+  }
+}

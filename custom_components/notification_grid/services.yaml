@@ -1,0 +1,24 @@
+# The categories to choose from are filled in while Home Assistant runs: see __init__.py.
+send:
+  fields:
+    category:
+      required: true
+      example: laundry
+      selector:
+        select:
+          custom_value: true
+          options: []
+    title:
+      example: Washer done
+      selector:
+        text:
+    message:
+      required: true
+      example: The washing is complete.
+      selector:
+        text:
+          multiline: true
+    data:
+      example: '{"tag": "washer"}'
+      selector:
+        object:

@@ -1,0 +1,14 @@
+{
+  "domain": "notification_grid",
+  "name": "Notification Grid",
+  "codeowners": ["@corgicommander"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "mobile_app", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/corgicommander/ha-notification-grid",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/corgicommander/ha-notification-grid/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
