@@ -30,7 +30,7 @@ DETAILS = ("icon", "description", "critical")
 
 def _grid(hass: HomeAssistant) -> Grid:
     if (grid := hass.data.get(DOMAIN)) is None:
-        raise HomeAssistantError("Notification Grid isn't running")
+        raise HomeAssistantError("Notification Relay isn't running")
     return grid
 
 

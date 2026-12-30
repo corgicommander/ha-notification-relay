@@ -3,7 +3,7 @@
  * column per person or phone, a box to tick where they meet.
  */
 
-const DOMAIN = "notification_grid";
+const DOMAIN = "notification_relay";
 const UNDO_MS = 8000;
 const PATHS = {
   menu: "M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z",
@@ -170,7 +170,7 @@ function el(tag, { attrs = {}, ...props } = {}, ...children) {
   return node;
 }
 
-class NotificationGridPanel extends HTMLElement {
+class NotificationRelayPanel extends HTMLElement {
   constructor() {
     super();
     // Boxes just ticked, until Home Assistant has confirmed them: "<column>/<category>" -> on.
@@ -234,7 +234,7 @@ class NotificationGridPanel extends HTMLElement {
       this._state = undefined;
       this._shape = undefined;
       this._card.replaceChildren(
-        el("p", { className: "note", textContent: "Notification Grid isn't running. Trying again…" }),
+        el("p", { className: "note", textContent: "Notification Relay isn't running. Trying again…" }),
       );
       this._again = setTimeout(() => {
         this._unsubscribe = undefined;
@@ -612,6 +612,6 @@ class NotificationGridPanel extends HTMLElement {
   }
 }
 
-if (!customElements.get("notification-grid-panel")) {
-  customElements.define("notification-grid-panel", NotificationGridPanel);
+if (!customElements.get("notification-relay-panel")) {
+  customElements.define("notification-relay-panel", NotificationRelayPanel);
 }

@@ -34,7 +34,7 @@ class ProblemSensor(BinarySensorEntity):
     def __init__(self, entry: ConfigEntry, grid: Grid) -> None:
         self._grid = grid
         # The same in every language, because automations check it.
-        self.entity_id = "binary_sensor.notification_grid_problem"
+        self.entity_id = "binary_sensor.notification_relay_problem"
         self._attr_unique_id = f"{entry.entry_id}_problem"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)}, name=NAME, entry_type=DeviceEntryType.SERVICE

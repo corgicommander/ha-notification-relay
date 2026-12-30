@@ -1,8 +1,8 @@
-# Notification Grid: guide
+# Notification Relay: guide
 
 ## The action
 
-`notification_grid.send` takes:
+`notification_relay.send` takes:
 
 | Field | |
 |---|---|
@@ -22,7 +22,7 @@ Send `clear_notification` as the message, with the same `tag`. It goes to every 
 the category ticked, because it may still be on the screen of a phone that was unticked meanwhile.
 
 ```yaml
-action: notification_grid.send
+action: notification_relay.send
 data:
   category: garage_doors
   message: clear_notification
@@ -53,14 +53,14 @@ its sensor in the automation. Replace `mobile_app_your_phone` with your phone's 
 integration turned off:
 
 ```yaml
-- if: "{{ states('binary_sensor.notification_grid_problem') in ['unavailable', 'unknown'] }}"
+- if: "{{ states('binary_sensor.notification_relay_problem') in ['unavailable', 'unknown'] }}"
   then:
     - action: notify.mobile_app_your_phone
       data:
         title: Water leak
         message: Water in the basement.
   else:
-    - action: notification_grid.send
+    - action: notification_relay.send
       data:
         category: safety
         title: Water leak
@@ -77,9 +77,9 @@ when you get a new phone:
 3. Delete the old phone under **Settings → Devices & services → Mobile App**.
 
 If you delete a phone that is still chosen, the page says **No longer connected**, Home Assistant shows a repair notice, and
-`binary_sensor.notification_grid_problem` turns on.
+`binary_sensor.notification_relay_problem` turns on.
 
 ## Removing it
 
 Change your automations back first. Then delete the integration in **Settings → Devices & services**. The grid stays in
-`.storage/notification_grid` and is back when you add the integration again.
+`.storage/notification_relay` and is back when you add the integration again.

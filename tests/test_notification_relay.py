@@ -15,11 +15,11 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.service import async_get_all_descriptions
 from homeassistant.util import dt as dt_util
 
-from custom_components.notification_grid.const import DOMAIN
+from custom_components.notification_relay.const import DOMAIN
 
 from .common import MockConfigEntry, MockUser, async_fire_time_changed
 
-SENSOR = "binary_sensor.notification_grid_problem"
+SENSOR = "binary_sensor.notification_relay_problem"
 
 
 async def send(hass: HomeAssistant, category: str, **data: Any) -> list[str]:
@@ -46,7 +46,7 @@ async def test_flow(hass: HomeAssistant, phones: Any) -> None:
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     await hass.async_block_till_done()
-    assert "notification-grid" in hass.data["frontend_panels"]
+    assert "notification-relay" in hass.data["frontend_panels"]
 
 
 async def test_only_ticked_phones_get_it(hass: HomeAssistant, phones: Any, start: Any) -> None:
@@ -212,7 +212,7 @@ async def test_survives_a_reload(
     before = (await client.receive_json())["event"]
 
     assert await hass.config_entries.async_unload(entry.entry_id)
-    assert "notification-grid" not in hass.data["frontend_panels"]
+    assert "notification-relay" not in hass.data["frontend_panels"]
     assert hass.states.get(SENSOR).state == "unavailable"
     with pytest.raises(ServiceValidationError):
         await send(hass, "laundry")

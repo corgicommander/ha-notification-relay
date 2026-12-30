@@ -1,14 +1,14 @@
 {
-  "domain": "notification_grid",
-  "name": "Notification Grid",
+  "domain": "notification_relay",
+  "name": "Notification Relay",
   "codeowners": ["@corgicommander"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "mobile_app", "panel_custom", "websocket_api"],
-  "documentation": "https://github.com/corgicommander/ha-notification-grid",
+  "documentation": "https://github.com/corgicommander/ha-notification-relay",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/corgicommander/ha-notification-grid/issues",
+  "issue_tracker": "https://github.com/corgicommander/ha-notification-relay/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

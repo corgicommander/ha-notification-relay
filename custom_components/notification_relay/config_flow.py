@@ -1,4 +1,4 @@
-"""Set up Notification Grid: nothing to fill in."""
+"""Set up Notification Relay: nothing to fill in."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from .const import DOMAIN, NAME
 
 
-class NotificationGridFlow(ConfigFlow, domain=DOMAIN):
+class NotificationRelayFlow(ConfigFlow, domain=DOMAIN):
     """Ask for a confirmation; everything else is on the page."""
 
     VERSION = 1

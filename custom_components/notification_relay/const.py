@@ -1,11 +1,11 @@
-"""Constants for Notification Grid."""
+"""Constants for Notification Relay."""
 
 from __future__ import annotations
 
-DOMAIN = "notification_grid"
-NAME = "Notification Grid"
+DOMAIN = "notification_relay"
+NAME = "Notification Relay"
 
-PANEL_PATH = "notification-grid"
+PANEL_PATH = "notification-relay"
 PANEL_TITLE = "Notifications"
 PANEL_ICON = "mdi:cellphone-message"
 

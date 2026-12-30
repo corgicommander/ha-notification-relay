@@ -4,10 +4,10 @@ AI disclosure: This project was developed with the assistance of AI tools (Claud
 <img src="images/icon.png" alt="" width="80" align="right">
 <!-- ha-marketplace:exclude-end -->
 
-# Notification Grid
+# Notification Relay
 
-Choose which phone gets which Home Assistant notifications, on one page in the sidebar. Your automations send to a category
-like Laundry, and the page decides who gets it. New phone? Pick it once instead of editing every automation.
+Relays your Home Assistant notifications to the right phones. Your automations send to a category like Laundry, and one page
+in the sidebar decides who gets it. New phone? Pick it once instead of editing every automation.
 
 ![The Notifications page on a computer and on a phone](images/screenshots.webp)
 
@@ -24,7 +24,7 @@ like Laundry, and the page decides who gets it. New phone? Pick it once instead 
 <!-- ha-marketplace:exclude-start -->
 ## Install
 
-[![Open Notification Grid in the Home Assistant Marketplace or HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=corgicommander&repository=ha-notification-grid&category=integration)
+[![Open Notification Relay in the Home Assistant Marketplace or HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=corgicommander&repository=ha-notification-relay&category=integration)
 
 The button offers to add this as a custom repository in Home Assistant's Marketplace or HACS. Install it there and restart.
 <!-- ha-marketplace:exclude-end -->
@@ -33,15 +33,15 @@ The button offers to add this as a custom repository in Home Assistant's Marketp
 
 Needs Home Assistant 2026.10 or newer, and its app on your phone with notifications allowed.
 
-[![Start setting up Notification Grid](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=notification_grid)
+[![Start setting up Notification Relay](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=notification_relay)
 
-1. **Settings → Devices & services → Add integration → Notification Grid**.
+1. **Settings → Devices & services → Add integration → Notification Relay**.
 2. Open **Notifications** in the sidebar, press **+**, type a name and choose a phone. **Send test** shows if it arrives.
 3. Add your categories and tick who gets what.
 4. In your automations, replace the phone's notify action with this one:
 
 ```yaml
-action: notification_grid.send
+action: notification_relay.send
 data:
   category: laundry
   title: Washer done

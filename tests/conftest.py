@@ -12,8 +12,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.setup import async_setup_component
 
-from custom_components.notification_grid.const import DOMAIN
-from custom_components.notification_grid.grid import Grid
+from custom_components.notification_relay.const import DOMAIN
+from custom_components.notification_relay.grid import Grid
 
 from .common import MockConfigEntry
 
@@ -95,7 +95,7 @@ async def phones(hass: HomeAssistant) -> Any:
 @pytest.fixture
 def entry(hass: HomeAssistant) -> MockConfigEntry:
     """The integration, not yet set up."""
-    entry = MockConfigEntry(domain=DOMAIN, title="Notification Grid", data={})
+    entry = MockConfigEntry(domain=DOMAIN, title="Notification Relay", data={})
     entry.add_to_hass(hass)
     return entry
 

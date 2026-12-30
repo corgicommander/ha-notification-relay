@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Notification Grid",
+        "title": "Notification Relay",
         "description": "Adds the page Notifications to the sidebar. There you choose which phone gets which notifications."
       }
     }
@@ -10,7 +10,7 @@
   "issues": {
     "phone_missing": {
       "title": "A phone no longer gets notifications",
-      "description": "Home Assistant can't reach the phone chosen for: {columns}.\n\nOpen [Notifications](/notification-grid) and choose the new phone, or remove the column. If the phone is still in use, open the Home Assistant app on it once."
+      "description": "Home Assistant can't reach the phone chosen for: {columns}.\n\nOpen [Notifications](/notification-relay) and choose the new phone, or remove the column. If the phone is still in use, open the Home Assistant app on it once."
     }
   },
   "services": {

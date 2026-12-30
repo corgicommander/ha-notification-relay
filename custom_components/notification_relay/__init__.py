@@ -1,4 +1,4 @@
-"""Notification Grid: automations send to a category, a page in the sidebar decides
+"""Notification Relay: automations send to a category, a page in the sidebar decides
 which phones get it."""
 
 from __future__ import annotations
@@ -68,7 +68,7 @@ SEND_SCHEMA = vol.Schema(
 
 def _running(hass: HomeAssistant) -> Grid:
     if (grid := hass.data.get(DOMAIN)) is None:
-        raise ServiceValidationError("Notification Grid isn't running")
+        raise ServiceValidationError("Notification Relay isn't running")
     return grid
 
 
@@ -136,7 +136,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await panel_custom.async_register_panel(
         hass,
         frontend_url_path=PANEL_PATH,
-        webcomponent_name="notification-grid-panel",
+        webcomponent_name="notification-relay-panel",
         module_url=f"{FILES_URL}/panel.js?v={integration.version}",
         sidebar_title=PANEL_TITLE,
         sidebar_icon=PANEL_ICON,
